@@ -1,0 +1,328 @@
+==============================================================================
+PLACEMUX PHASE 2 - TASK 16
+College Portal & Reporting API Foundations - DEMO RUN OUTPUT
+==============================================================================
+Run timestamp : 2026-07-05T10:45:24
+Python        : 3.12.3
+Pandas        : 3.0.2
+
+------------------------------------------------------------------------------
+STEP 1: DATA GENERATION
+------------------------------------------------------------------------------
+Records generated : 32,160
+Columns           : ['Student ID', 'Student Name', 'College', 'Department', 'Course', 'CGPA', 'Placement Status', 'Company', 'Package', 'Offer Date', 'Recruiter', 'Placement Officer', 'Graduation Year', 'Location']
+
+------------------------------------------------------------------------------
+STEP 2: DATASET LOADING (utils.load_dataset)
+------------------------------------------------------------------------------
+Loaded rows       : 32,160
+Loaded columns    : 14
+Sample row:
+Student ID                        STU118190
+Student Name                     Akash Bose
+College                      IIIT Hyderabad
+Department           Mechanical Engineering
+Course                          B.Tech Mech
+CGPA                                   8.74
+Placement Status                 Not Placed
+Company                                 NaN
+Package                                 NaN
+Offer Date                              NaT
+Recruiter                               NaN
+Placement Officer        Dr. S. Raghunathan
+Graduation Year                        2026
+Location                          Hyderabad
+
+------------------------------------------------------------------------------
+STEP 3: EXECUTIVE KPI CARDS
+------------------------------------------------------------------------------
+  total_students      : 32160
+  eligible_students   : 29092
+  placed_students     : 11371
+  placement_rate      : 39.09
+  average_package     : 8.45
+  highest_package     : 18.5
+
+------------------------------------------------------------------------------
+STEP 4: CHART-READY AGGREGATIONS (sample outputs)
+------------------------------------------------------------------------------
+[Placement Funnel]
+         Stage  Count
+Total Students  32160
+      Eligible  29092
+        Placed  11371
+
+[Department Placement Analysis]
+                            Department  Total  Placed  Placement Rate
+                Mechanical Engineering   3216    1179           36.66
+                     Civil Engineering   3173    1162           36.62
+Artificial Intelligence & Data Science   3264    1179           36.12
+                      Computer Science   3164    1125           35.56
+                Information Technology   3210    1126           35.08
+           Electronics & Communication   3192    1119           35.06
+                         Biotechnology   3257    1142           35.06
+                 Aerospace Engineering   3242    1127           34.76
+                Electrical Engineering   3189    1108           34.74
+                  Chemical Engineering   3253    1104           33.94
+
+[Company-wise Hiring - Top 10]
+  Company  Hires
+  Siemens    329
+      TCS    328
+Capgemini    323
+    Adobe    319
+    Wipro    316
+Cognizant    313
+    Cisco    307
+ Mu Sigma    303
+  Infosys    302
+ Qualcomm    302
+
+[Average Package by Department]
+                            Department  Average Package
+Artificial Intelligence & Data Science             8.60
+                         Biotechnology             8.58
+                Information Technology             8.55
+                  Chemical Engineering             8.45
+                 Aerospace Engineering             8.44
+                Electrical Engineering             8.44
+           Electronics & Communication             8.42
+                     Civil Engineering             8.37
+                Mechanical Engineering             8.35
+                      Computer Science             8.31
+
+[Monthly Placement Trend - first 6 rows]
+  Month  Placements
+2020-08         137
+2020-09         145
+2020-10         143
+2020-11         148
+2020-12         130
+2021-01         132
+
+[CGPA vs Package - sample 5 rows]
+ CGPA  Package                             Department       Company    Student Name
+ 5.99     4.99 Artificial Intelligence & Data Science         Bosch     Rohan Yadav
+ 7.15    10.21                          Biotechnology        Google      Neha Yadav
+ 7.30     5.23            Electronics & Communication ZS Associates    Farhan Reddy
+ 8.22     9.08 Artificial Intelligence & Data Science      Mindtree Nikhil Chandran
+ 7.45     8.80 Artificial Intelligence & Data Science        Zomato     Vivaan Bhat
+
+[Placement Status Distribution]
+      Status  Count
+  Not Placed  12573
+      Placed  11371
+ In Progress   5148
+Not Eligible   3068
+
+[Top Recruiters]
+     Recruiter  Placements Facilitated
+  Tanya Kapoor                     621
+  Rahul Chawla                     602
+  Vikram Singh                     593
+Manish Agarwal                     591
+    Ravi Kumar                     589
+   Ishita Bose                     582
+   Kavya Reddy                     581
+    Neha Joshi                     580
+  Sanjay Verma                     577
+   Arjun Mehta                     576
+
+[College Summary - Top 5 by Placement Rate]
+                                College  Total  Placed  Average Package  Placement Rate
+SRM Institute of Science and Technology   1628     599             8.52           36.79
+                      Christ University   1599     581             8.39           36.34
+        Thapar Institute of Engineering   1598     579             8.46           36.23
+ Dayananda Sagar College of Engineering   1560     563             8.36           36.09
+                           NIT Warangal   1624     583             8.58           35.90
+
+------------------------------------------------------------------------------
+STEP 5: INTERACTIVE FILTERS TEST
+------------------------------------------------------------------------------
+Filter applied    : College='Amity University', Department='Aerospace Engineering'
+Rows before filter: 32,160
+Rows after filter : 157
+
+Invalid filter test (nonexistent college) -> rows returned: 0 (expected 0, handled gracefully)
+
+------------------------------------------------------------------------------
+STEP 6: TRUST LAYER
+------------------------------------------------------------------------------
+Trust Score       : 96.31 / 100  (Excellent)
+Missing values    : 1062 (0.289% of expected cells)
+  by column       : {'CGPA': 483, 'Placement Officer': 257, 'Location': 322}
+Duplicate records : 160 (0.498% of rows)
+Validation issues : 0
+  detail          : {'invalid_cgpa': 0, 'invalid_package': 0, 'invalid_status': 0, 'invalid_dates': 0, 'placed_missing_company': 0, 'issues_found': 0}
+
+------------------------------------------------------------------------------
+STEP 7: DRY RUN VERIFICATION
+------------------------------------------------------------------------------
+  [PASS] Dataset Loaded               - 32,160 records loaded
+  [PASS] Analytics Generated          - KPIs computed: placement rate 39.09%
+  [PASS] Charts Rendered              - 10 department groups ready for charting
+  [PASS] Filters Working              - Sample filter reduced 32,160 -> 1,602 records
+  [PASS] API Connected (Mock PASS)    - Mock reporting API responded with status=success
+  [PASS] Dashboard Live               - All upstream systems healthy — dashboard ready to serve
+
+------------------------------------------------------------------------------
+STEP 8: REPORTING API FOUNDATION (mock JSON endpoints)
+------------------------------------------------------------------------------
+GET /api/statistics
+{
+  "status": "success",
+  "endpoint": "/api/statistics",
+  "generated_at": "2026-07-05T10:45:24",
+  "data": {
+    "total_students": 32160,
+    "eligible_students": 29092,
+    "placed_students": 11371,
+    "placement_rate": 39.09,
+    "average_package": 8.45,
+    "highest_package": 18.5
+  }
+}
+
+GET /api/companies (top 5)
+{
+  "status": "success",
+  "endpoint": "/api/companies",
+  "generated_at": "2026-07-05T10:45:24",
+  "data": [
+    {
+      "Company": "Siemens",
+      "Hires": 329
+    },
+    {
+      "Company": "TCS",
+      "Hires": 328
+    },
+    {
+      "Company": "Capgemini",
+      "Hires": 323
+    },
+    {
+      "Company": "Adobe",
+      "Hires": 319
+    },
+    {
+      "Company": "Wipro",
+      "Hires": 316
+    }
+  ],
+  "count": 5
+}
+
+GET /api/students (limit 2)
+{
+  "status": "success",
+  "endpoint": "/api/students",
+  "generated_at": "2026-07-05T10:45:24",
+  "data": [
+    {
+      "Student ID": "STU118190",
+      "Student Name": "Akash Bose",
+      "College": "IIIT Hyderabad",
+      "Department": "Mechanical Engineering",
+      "Course": "B.Tech Mech",
+      "CGPA": 8.74,
+      "Graduation Year": 2026,
+      "Location": "Hyderabad"
+    },
+    {
+      "Student ID": "STU126223",
+      "Student Name": "Vihaan Chawla",
+      "College": "MS Ramaiah Institute of Technology",
+      "Department": "Electronics & Communication",
+      "Course": "B.Tech ECE",
+      "CGPA": 8.49,
+      "Graduation Year": 2025,
+      "Location": "Pune"
+    }
+  ],
+  "count": 2
+}
+
+GET /api/placements (limit 2)
+{
+  "status": "success",
+  "endpoint": "/api/placements",
+  "generated_at": "2026-07-05T10:45:24",
+  "data": [
+    {
+      "Student ID": "STU112854",
+      "Student Name": "Rohan Yadav",
+      "College": "IIIT Bangalore",
+      "Department": "Artificial Intelligence & Data Science",
+      "Company": "Bosch",
+      "Package": 4.99,
+      "Offer Date": "2024-01-04",
+      "Recruiter": "Suresh Menon",
+      "Placement Officer": "Dr. Kavitha Menon"
+    },
+    {
+      "Student ID": "STU112524",
+      "Student Name": "Neha Yadav",
+      "College": "Amity University",
+      "Department": "Biotechnology",
+      "Company": "Google",
+      "Package": 10.21,
+      "Offer Date": "2024-01-01",
+      "Recruiter": "Karan Malhotra",
+      "Placement Officer": "Dr. Kavitha Menon"
+    }
+  ],
+  "count": 2
+}
+
+GET /api/dashboard (kpis + funnel only, truncated for brevity)
+{
+  "status": "success",
+  "endpoint": "/api/dashboard",
+  "data": {
+    "kpis": {
+      "total_students": 32160,
+      "eligible_students": 29092,
+      "placed_students": 11371,
+      "placement_rate": 39.09,
+      "average_package": 8.45,
+      "highest_package": 18.5
+    },
+    "funnel": [
+      {
+        "Stage": "Total Students",
+        "Count": 32160
+      },
+      {
+        "Stage": "Eligible",
+        "Count": 29092
+      },
+      {
+        "Stage": "Placed",
+        "Count": 11371
+      }
+    ]
+  }
+}
+
+------------------------------------------------------------------------------
+STEP 9: EDGE CASE HANDLING
+------------------------------------------------------------------------------
+[Empty dataset] KPIs -> {'total_students': 0, 'eligible_students': 0, 'placed_students': 0, 'placement_rate': 0.0, 'average_package': 0.0, 'highest_package': 0.0}
+[Empty dataset] Trust Score -> 0.0
+[Empty dataset] Dry Run -> Dataset Loaded:FAIL, Analytics Generated:PASS, Charts Rendered:PASS, Filters Working:PASS, API Connected (Mock PASS):PASS, Dashboard Live:WARN
+[Zero placements] KPIs -> {'total_students': 20789, 'eligible_students': 17721, 'placed_students': 0, 'placement_rate': 0.0, 'average_package': 0.0, 'highest_package': 0.0}
+[Zero placements] Company hiring rows -> 0
+[Duplicate rows injected] duplicate check -> {'duplicate_rows': 50, 'pct_of_rows': 50.0}
+[Missing values injected] missing check total -> 1083
+[Invalid filter combo] rows returned -> 0 (expected 0)
+
+------------------------------------------------------------------------------
+STEP 10: EXPORT VERIFICATION
+------------------------------------------------------------------------------
+CSV export size (100 rows)   : 14,918 bytes
+Excel export size (100 rows) : 13,064 bytes
+
+==============================================================================
+DEMO RUN COMPLETE - ALL MODULES EXECUTED SUCCESSFULLY
+==============================================================================
